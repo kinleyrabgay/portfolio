@@ -21,7 +21,7 @@ export function FooterColumn({
 
 export function FooterBar({ name }: { name: string }) {
   return (
-    <div className="mt-16 flex items-center justify-between gap-6 border-t border-hairline py-4">
+    <div className="mt-16 flex items-center justify-between gap-6 border-t border-hairline py-5">
       <p className="font-mono text-label text-muted-foreground uppercase">
         © {new Date().getFullYear()} {name}
       </p>
