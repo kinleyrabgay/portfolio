@@ -18,24 +18,33 @@ export function CompanyBlock({ group }: { group: CompanyGroup }) {
       </div>
       {group.location ? <p className="mt-1 text-caption text-muted-foreground">{group.location}</p> : null}
 
-      <ol className="mt-6 space-y-7 border-l border-hairline-strong pl-6">
-        {group.roles.map((role) => {
+      <ol className="mt-6">
+        {group.roles.map((role, i) => {
           const years = yearRange(role);
+          const last = i === group.roles.length - 1;
           return (
-            <li key={role.title + role.dates} className="relative">
-              {/* 8px dot centred on the 1px line: -(24px padding + 4px) + 0.5px */}
-              <span aria-hidden className="absolute top-[0.55rem] -left-[27.5px] size-2 rounded-full bg-foreground/70" />
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h4 className="text-heading font-medium text-foreground">{role.title}</h4>
-                {years !== group.range ? (
-                  <span className="font-mono text-label text-muted-foreground uppercase tabular-nums">{years}</span>
-                ) : null}
+            <li key={role.title + role.dates} className="grid grid-cols-[0.5rem_minmax(0,1fr)] gap-x-5">
+              {/* Dot and line share one centred column; the dot box is one
+                  title line tall, so it always sits on the title's middle. */}
+              <div aria-hidden className="flex flex-col items-center">
+                <span className="flex h-[1lh] items-center text-heading">
+                  <span className="size-2 rounded-full bg-foreground/70" />
+                </span>
+                <span className="w-px flex-1 bg-hairline-strong" />
               </div>
-              {role.description.map((line) => (
-                <p key={line} className="mt-2 max-w-xl text-body text-foreground/75 text-pretty">
-                  {line}
-                </p>
-              ))}
+              <div className={last ? "" : "pb-8"}>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h4 className="text-heading font-medium text-foreground">{role.title}</h4>
+                  {years !== group.range ? (
+                    <span className="font-mono text-label text-muted-foreground uppercase tabular-nums">{years}</span>
+                  ) : null}
+                </div>
+                {role.description.map((line) => (
+                  <p key={line} className="mt-2 max-w-xl text-body text-foreground/75 text-pretty">
+                    {line}
+                  </p>
+                ))}
+              </div>
             </li>
           );
         })}
