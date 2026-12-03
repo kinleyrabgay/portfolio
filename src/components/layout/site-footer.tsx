@@ -13,7 +13,7 @@ import {
   footerLink,
 } from "./footer-parts";
 
-const sitemap = [...navItems, { label: "Contact", href: "/#contact" }];
+const sitemap = navItems;
 
 export async function SiteFooter() {
   const settings = await getSettings();

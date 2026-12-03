@@ -1,8 +1,12 @@
+import { ContactSection } from "@/components/home/contact-section";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { getSettings } from "@/content/api";
 
-/** Chrome for every portfolio page: skip link, floating nav, footer. */
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+/** Chrome for every portfolio page: skip link, floating nav, contact, footer. */
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getSettings();
+
   return (
     <>
       <a
@@ -15,6 +19,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="content" className="flex-1">
         {children}
       </main>
+      <ContactSection settings={settings} />
       <SiteFooter />
     </>
   );

@@ -6,7 +6,11 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import type { Settings } from "@/content/api";
 
 /** The closing peak (after Nike After Dark): ink, huge line, magnetic CTA. */
-export function ContactSection({ settings, index }: { settings: Settings; index: string }) {
+export function ContactSection({ settings, index }: { settings: Settings; index?: string }) {
+  const cta = settings.schedulingUrl
+    ? { href: settings.schedulingUrl, label: "Book a call", note: "20 minutes", external: true }
+    : { href: `mailto:${settings.email}?subject=Project%20enquiry`, label: "Email me", note: "Reply within a day", external: false };
+
   return (
     <section id="contact" data-bp="Contact" className="ink scroll-mt-0 overflow-hidden bg-[radial-gradient(90%_60%_at_50%_120%,var(--phase-glow),transparent_70%)] py-24 sm:py-32">
       <Container>
@@ -24,13 +28,13 @@ export function ContactSection({ settings, index }: { settings: Settings; index:
           </div>
           <Magnetic strength={0.4}>
             <a
-              href={settings.schedulingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={cta.href}
+              target={cta.external ? "_blank" : undefined}
+              rel={cta.external ? "noopener noreferrer" : undefined}
               className="flex size-44 flex-col items-center justify-center gap-2 rounded-full bg-signal text-center text-white transition-transform duration-500 hover:scale-105 sm:size-52"
             >
-              <span className="text-heading font-semibold">Book a call</span>
-              <span className="font-mono text-label uppercase opacity-80">20 minutes</span>
+              <span className="text-heading font-semibold">{cta.label}</span>
+              <span className="font-mono text-label uppercase opacity-80">{cta.note}</span>
             </a>
           </Magnetic>
         </div>

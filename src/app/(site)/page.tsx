@@ -1,6 +1,5 @@
 import { Band } from "@/components/layout/band";
 import { AboutSection } from "@/components/home/about-section";
-import { ContactSection } from "@/components/home/contact-section";
 import {
   CredentialsSection,
   ExperienceSection,
@@ -51,7 +50,6 @@ export default async function Home() {
         />
       </Band>
 
-      <ContactSection index="09" settings={settings} />
     </>
   );
 }
