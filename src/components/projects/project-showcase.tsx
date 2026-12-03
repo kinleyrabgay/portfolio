@@ -9,7 +9,7 @@ import { ProjectStage } from "./project-stage";
  * stage, then columns on the site grid - number and year in the label rail,
  * title and summary, services and the case-study link.
  */
-export function ProjectShowcase({ project, index }: { project: Project; index: number }) {
+export function ProjectShowcase({ project }: { project: Project; index?: number }) {
   const href = `/projects/${project.slug}`;
 
   return (
@@ -20,7 +20,6 @@ export function ProjectShowcase({ project, index }: { project: Project; index: n
 
       <div className="mt-8 grid gap-6 md:grid-cols-[9rem_minmax(0,1fr)_14rem] md:gap-10">
         <div className="flex gap-3 font-mono text-label uppercase md:flex-col md:gap-1.5 md:pt-2">
-          <span className="text-signal tabular-nums">{String(index + 1).padStart(2, "0")}</span>
           <span className="text-muted-foreground tabular-nums">{project.year}</span>
         </div>
 

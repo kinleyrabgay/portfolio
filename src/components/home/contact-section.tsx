@@ -31,15 +31,15 @@ export function ContactSection({ settings, copy, index }: { settings: Settings; 
             >
               {settings.email}
             </a>
-          <Magnetic strength={0.4} className="w-fit">
+          <Magnetic strength={0.2} className="w-fit">
             <a
               href={cta.href}
               target={cta.external ? "_blank" : undefined}
               rel={cta.external ? "noopener noreferrer" : undefined}
-              className="flex size-36 flex-col items-center justify-center gap-1.5 rounded-full bg-signal text-center text-white transition-transform duration-500 hover:scale-105 sm:size-40"
+              className="inline-flex h-12 items-center gap-3 rounded-full bg-signal px-6 text-caption font-medium text-white transition-opacity hover:opacity-90"
             >
-              <span className="text-heading font-semibold">{cta.label}</span>
-              <span className="font-mono text-label uppercase opacity-80">{cta.note}</span>
+              {cta.label}
+              <span className="font-mono text-label uppercase opacity-75">{cta.note}</span>
             </a>
           </Magnetic>
           </div>

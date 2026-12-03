@@ -39,11 +39,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
     <Container className="pt-32 pb-24 sm:pt-36">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Work", href: "/projects" }, { label: project.title }]} />
 
-      <div className="rise mt-12 grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-end" style={rise(80)}>
-        <h1 className="text-mega font-semibold text-foreground">
+      <div className="rise mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:gap-16" style={rise(80)}>
+        <h1 className="text-hero font-semibold text-foreground text-balance">
           <Period>{project.title}</Period>
         </h1>
-        <p className="text-lead text-muted-foreground text-pretty lg:pb-4">{project.summary}</p>
+        <p className="text-body text-muted-foreground text-pretty lg:pb-3">{project.summary}</p>
       </div>
 
       <ProjectStage project={project} className="mt-12" />
@@ -54,17 +54,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
       </div>
 
       {project.gallery && project.gallery.length > 0 ? (
-        <div className="mt-16 grid items-start gap-6 md:grid-cols-[2fr_1fr]">
+        <div className="mt-16 space-y-6">
           {project.gallery.map((src) => (
-            <Image
-              key={src}
-              src={src}
-              alt=""
-              width={1440}
-              height={900}
-              sizes="(min-width: 768px) 66vw, 100vw"
-              className="reveal h-auto w-full rounded-2xl border border-hairline"
-            />
+            <div key={src} className="reveal relative max-h-[44rem] overflow-hidden rounded-2xl border border-hairline bg-panel">
+              <Image src={src} alt={`${project.title}, full page`} width={1440} height={900} sizes="(min-width: 1152px) 1088px, 100vw" className="h-auto w-full" />
+              {/* Long pages fade out instead of running for metres. */}
+              <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
+            </div>
           ))}
         </div>
       ) : null}

@@ -14,7 +14,7 @@ import { MenuLinks } from "./menu-links";
  */
 const noop = () => () => {};
 
-export function MenuOverlay({ email }: { email: string }) {
+export function MenuOverlay({ email, hasSites }: { email: string; hasSites: boolean }) {
   const lenis = useLenis();
   const pathname = usePathname();
   // Open "for" a page: navigating anywhere (links, Back) closes it by itself.
@@ -71,7 +71,7 @@ export function MenuOverlay({ email }: { email: string }) {
             transition={{ duration: 0.6, ease: [0.65, 0, 0.35, 1] }}
             className="ink fixed inset-0 z-[45] overflow-y-auto"
           >
-            <MenuLinks pathname={pathname} email={email} onNavigate={() => setOpen(false)} />
+            <MenuLinks pathname={pathname} email={email} hasSites={hasSites} onNavigate={() => setOpen(false)} />
           </motion.div>
               ) : null}
             </AnimatePresence>,

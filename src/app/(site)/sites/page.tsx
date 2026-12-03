@@ -7,8 +7,10 @@ import { SiteGrid } from "@/components/shop/site-grid";
 import { getSections, getSites } from "@/content/api";
 import { rootDomain } from "@/lib/domain";
 
-export function generateMetadata(): Promise<Metadata> {
-  return pageMeta("pageSites", "/sites");
+export async function generateMetadata(): Promise<Metadata> {
+  const [meta, sites] = await Promise.all([pageMeta("pageSites", "/sites"), getSites()]);
+  // Nothing listed yet: keep the empty page out of search results.
+  return sites.length > 0 ? meta : { ...meta, robots: { index: false } };
 }
 
 export default async function SitesPage() {
@@ -23,7 +25,13 @@ export default async function SitesPage() {
         description={copy.pageSites.description?.replaceAll("{domain}", rootDomain)}
       />
       <div className="pb-28">
-        <SiteGrid sites={sites} />
+        {sites.length > 0 ? (
+          <SiteGrid sites={sites} />
+        ) : (
+          <p className="max-w-xl text-body text-muted-foreground">
+            The first sites are being finished. Want one built for you in the meantime? Get in touch below.
+          </p>
+        )}
       </div>
     </Container>
   );

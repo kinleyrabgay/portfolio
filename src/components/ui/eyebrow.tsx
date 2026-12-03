@@ -20,7 +20,7 @@ export function Eyebrow({
         className,
       )}
     >
-      {index ? <span className="text-signal tabular-nums">{index}</span> : null}
+      {index ? <span className="text-foreground tabular-nums">{index}</span> : null}
       {children}
     </Tag>
   );

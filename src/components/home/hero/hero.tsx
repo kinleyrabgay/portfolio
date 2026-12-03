@@ -16,7 +16,7 @@ import { RoleCycler } from "./role-cycler";
  * cursor, then role line, intro and actions stacked on the same left edge.
  * Project ticker along the bottom.
  */
-export function Hero({ settings, roles, items }: { settings: Settings; roles: string[]; items: StripItem[] }) {
+export function Hero({ settings, roles, items, hasSites }: { settings: Settings; roles: string[]; items: StripItem[]; hasSites: boolean }) {
   return (
     <PhaseSection timeZone={site.timeZone} className="flex min-h-[min(100svh,60rem)] flex-col">
       <Container className="flex flex-1 flex-col justify-center pt-32 pb-14">
@@ -36,8 +36,8 @@ export function Hero({ settings, roles, items }: { settings: Settings; roles: st
                   See my work
                 </ButtonLink>
               </Magnetic>
-              <ButtonLink href="/sites" variant="secondary">
-                Sites for sale
+              <ButtonLink href={hasSites ? "/sites" : "#contact"} variant="secondary">
+                {hasSites ? "Sites for sale" : "Get in touch"}
               </ButtonLink>
             </div>
           </div>

@@ -13,7 +13,7 @@ export function PostRow({ post }: { post: Post }) {
     <RowItem>
       <div className="relative grid gap-y-3 py-9 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-x-10">
         <div className="flex gap-3 font-mono text-label uppercase md:flex-col md:gap-1.5 md:pt-2">
-          <span className="text-signal">{post.tags[0] ?? "Note"}</span>
+          <span className="text-foreground">{post.tags[0] ?? "Note"}</span>
           <time dateTime={post.publishedAt} className="text-muted-foreground tabular-nums">
             {formatDate(post.publishedAt)}
           </time>

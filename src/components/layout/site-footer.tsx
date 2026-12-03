@@ -2,9 +2,9 @@ import Link from "next/link";
 
 import { Container } from "@/components/layout/container";
 import { LocalTime } from "@/components/local-time";
-import { getSettings } from "@/content/api";
+import { getSettings, getSites } from "@/content/api";
 import { site } from "@/content/site";
-import { navItems } from "@/lib/nav";
+import { visibleNav } from "@/lib/nav";
 
 import {
   FooterBar,
@@ -13,10 +13,9 @@ import {
   footerLink,
 } from "./footer-parts";
 
-const sitemap = navItems;
-
 export async function SiteFooter() {
-  const settings = await getSettings();
+  const [settings, sites] = await Promise.all([getSettings(), getSites()]);
+  const sitemap = visibleNav(sites.length > 0);
 
   return (
     <footer className="mt-auto overflow-hidden border-t border-hairline pt-16">

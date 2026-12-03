@@ -17,11 +17,10 @@ export type SectionHeaderProps = {
  * holds the section number and name; the title, description and a plain
  * underlined link sit on the right. No rules, no arrows.
  */
-export function SectionHeader({ title, accent, index, label, description, action }: SectionHeaderProps) {
+export function SectionHeader({ title, accent, label, description, action }: SectionHeaderProps) {
   return (
     <header data-bp="SectionHeader" className="reveal mb-12 grid gap-6 sm:mb-16 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10">
       <div className="flex items-baseline gap-3 font-mono text-label uppercase md:flex-col md:gap-1.5 md:pt-3">
-        {index ? <span className="text-signal tabular-nums">{index}</span> : null}
         <span className="text-muted-foreground">{label ?? title}</span>
       </div>
 

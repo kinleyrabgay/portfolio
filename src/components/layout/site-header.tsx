@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BlueprintToggle } from "@/components/blueprint/blueprint-toggle";
 import { Container } from "@/components/layout/container";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { getSettings } from "@/content/api";
+import { getSettings, getSites } from "@/content/api";
 
 import { MenuOverlay } from "./menu-overlay";
 import { ScrollProgress } from "./scroll-progress";
@@ -13,7 +13,7 @@ import { ScrollProgress } from "./scroll-progress";
  * theme, and the Menu button that opens the full-screen overlay.
  */
 export async function SiteHeader() {
-  const settings = await getSettings();
+  const [settings, sites] = await Promise.all([getSettings(), getSites()]);
 
   return (
     <header data-bp="SiteHeader" className="pointer-events-none fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4">
@@ -28,7 +28,7 @@ export async function SiteHeader() {
             <ScrollProgress />
             <BlueprintToggle className="hidden sm:inline-flex" />
             <ThemeToggle />
-            <MenuOverlay email={settings.email} />
+            <MenuOverlay email={settings.email} hasSites={sites.length > 0} />
           </div>
         </div>
       </Container>

@@ -10,7 +10,6 @@ import {
 import { Hero } from "@/components/home/hero/hero";
 import { InterestsSection } from "@/components/home/interests-section";
 import { ServicesSection } from "@/components/home/services-section";
-import { StackBands } from "@/components/stack/stack-bands";
 import { JsonLd } from "@/components/ui/json-ld";
 import * as api from "@/content/api";
 import { personJsonLd } from "@/lib/seo";
@@ -28,13 +27,12 @@ export default async function Home() {
   return (
     <>
       <JsonLd data={personJsonLd(settings, stack)} />
-      <Hero settings={settings} roles={settings.roles} items={stripItems(projects, sites)} />
+      <Hero settings={settings} roles={settings.roles} items={stripItems(projects, sites)} hasSites={sites.length > 0} />
 
       <Band><AboutSection settings={settings} jobs={jobs} label={copy.about.label} /></Band>
       <Band tone="tinted"><WorkSection index="02" copy={copy} projects={projects} /></Band>
-      <Band><SitesSection index="03" copy={copy} sites={sites} /></Band>
+      {sites.length > 0 ? <Band><SitesSection index="03" copy={copy} sites={sites} /></Band> : null}
       <Band tone="tinted"><ServicesSection index="04" copy={copy.services} disciplines={disciplines} /></Band>
-      <Band bleed className="py-16 sm:py-20"><StackBands groups={stack} /></Band>
       <Band tone="tinted"><ExperienceSection index="05" copy={copy} jobs={jobs} skills={skills} /></Band>
       <Band><WritingSection index="06" copy={copy} posts={posts} /></Band>
       <Band tone="tinted">

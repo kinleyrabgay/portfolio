@@ -3,23 +3,25 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 
-import { navItems } from "@/lib/nav";
+import { visibleNav } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 /** The overlay's content: numbered giant links plus a contact footer. */
 export function MenuLinks({
   pathname,
   email,
+  hasSites,
   onNavigate,
 }: {
   pathname: string;
   email: string;
+  hasSites: boolean;
   onNavigate: () => void;
 }) {
   return (
     <nav aria-label="Site" className="mx-auto flex min-h-full max-w-6xl flex-col justify-between px-5 pt-28 pb-10 sm:px-8">
       <ul>
-        {navItems.map((item, i) => {
+        {visibleNav(hasSites).map((item, i) => {
           const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
           return (
             <motion.li
@@ -35,7 +37,7 @@ export function MenuLinks({
                 className="group flex items-baseline justify-between gap-6 py-3 sm:py-4"
               >
                 <span className="flex items-baseline gap-4">
-                  <span className="font-mono text-label text-signal">0{i + 1}</span>
+                  <span className="font-mono text-label text-muted-foreground">0{i + 1}</span>
                   <span
                     className={cn(
                       "text-display font-semibold transition-all duration-500 group-hover:translate-x-2 group-hover:text-signal",

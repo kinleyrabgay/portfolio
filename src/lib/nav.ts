@@ -8,3 +8,8 @@ export const navItems = [
   { label: "Writing", href: "/blog", note: "Notes from the build" },
   { label: "Contact", href: "#contact", note: "Start a project" },
 ] as const;
+
+/** Nav without Sites while no site for sale has a live demo. */
+export function visibleNav(hasSites: boolean) {
+  return navItems.filter((item) => hasSites || item.href !== "/sites");
+}
