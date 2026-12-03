@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/container";
 import { Magnetic } from "@/components/motion/magnetic";
+import { ContactForm } from "./contact-form";
 import { RevealWords } from "@/components/motion/reveal-words";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import type { Settings } from "@/content/api";
@@ -21,8 +22,8 @@ export function ContactSection({ settings, copy, index }: { settings: Settings; 
           <span className="text-signal">.</span>
         </h2>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <div className="space-y-6">
+        <div className="mt-14 grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+          <div className="space-y-8">
             <p className="max-w-xl text-lead text-muted-foreground text-pretty">{settings.availability}</p>
             <a
               href={`mailto:${settings.email}`}
@@ -30,18 +31,19 @@ export function ContactSection({ settings, copy, index }: { settings: Settings; 
             >
               {settings.email}
             </a>
-          </div>
-          <Magnetic strength={0.4}>
+          <Magnetic strength={0.4} className="w-fit">
             <a
               href={cta.href}
               target={cta.external ? "_blank" : undefined}
               rel={cta.external ? "noopener noreferrer" : undefined}
-              className="flex size-44 flex-col items-center justify-center gap-2 rounded-full bg-signal text-center text-white transition-transform duration-500 hover:scale-105 sm:size-52"
+              className="flex size-36 flex-col items-center justify-center gap-1.5 rounded-full bg-signal text-center text-white transition-transform duration-500 hover:scale-105 sm:size-40"
             >
               <span className="text-heading font-semibold">{cta.label}</span>
               <span className="font-mono text-label uppercase opacity-80">{cta.note}</span>
             </a>
           </Magnetic>
+          </div>
+          <ContactForm />
         </div>
       </Container>
     </section>
