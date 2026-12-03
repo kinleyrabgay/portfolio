@@ -1,0 +1,73 @@
+/* Colour tokens. Warm paper light theme, warm near-black dark theme. */
+:root {
+  --background: oklch(0.975 0.004 85);
+  --foreground: oklch(0.19 0.006 60);
+  --card: oklch(0.975 0.004 85);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(0.985 0.003 85);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.94 0.005 85);
+  --muted-foreground: oklch(0.5 0.008 60);
+  --accent: oklch(0.94 0.005 85);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.92 0.005 85);
+  --input: oklch(0.895 0.006 85);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+
+  --ink: oklch(0.19 0.006 60);
+  --surface: oklch(0.955 0.005 85);
+  --panel: oklch(0.93 0.006 85);
+  --band: oklch(0.952 0.008 80);
+  --hairline: oklch(0.925 0.005 85);
+  --hairline-strong: oklch(0.84 0.006 85);
+  --signal: oklch(0.6 0.21 32);
+  --grid-line: oklch(0.19 0.006 60 / 6%);
+}
+
+.dark,
+.ink {
+  --background: oklch(0.155 0.004 60);
+  --foreground: oklch(0.955 0.005 85);
+  --card: oklch(0.19 0.004 60);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.19 0.004 60);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.68 0.008 70);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  --ink: oklch(0.955 0.005 85);
+  --surface: oklch(0.185 0.004 60);
+  --panel: oklch(0.215 0.005 60);
+  --band: oklch(0.18 0.005 60);
+  --hairline: oklch(1 0 0 / 8%);
+  --hairline-strong: oklch(1 0 0 / 18%);
+  --signal: oklch(0.7 0.19 35);
+  --grid-line: oklch(1 0 0 / 5%);
+}
+
+/* Ink surfaces (hero, contact) sit a step deeper than the dark page. */
+.ink {
+  --background: oklch(0.13 0.004 60);
+  --surface: oklch(0.17 0.004 60);
+  --phase-glow: oklch(0.6 0.21 32 / 0.35);
+}
+.ink[data-phase="dawn"] { --phase-glow: oklch(0.75 0.12 60 / 0.35); }
+.ink[data-phase="day"] { --phase-glow: oklch(0.8 0.08 230 / 0.25); }
+.ink[data-phase="dusk"] { --phase-glow: oklch(0.6 0.21 32 / 0.4); }
+.ink[data-phase="night"] { --phase-glow: oklch(0.45 0.12 280 / 0.35); }

@@ -1,0 +1,83 @@
+/* Base element styles, components and utilities. */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .ink {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  .font-mono {
+    font-feature-settings: "tnum" 1, "cv01" 1;
+  }
+
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+}
+
+@layer components {
+  /* Dashed hairline motif used across chips, cards and dividers. */
+  .rule-dashed {
+    border-top: 1px dashed var(--hairline);
+  }
+
+  /* Load-in: hero lines rise in sequence. Delay is set per element. */
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+
+  /* Scroll-in: sections ease up as they enter. Pure CSS, no JS. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ping-soft {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+

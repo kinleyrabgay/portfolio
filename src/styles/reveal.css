@@ -1,0 +1,83 @@
+/* Scroll-driven reveals. Visible by default where unsupported. */
+/* Word-by-word scroll reveal (see RevealWords). */
+@supports (animation-timeline: view()) {
+  .reveal-word {
+    animation: word-up linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes word-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/* Images open from an inset clip as they enter (CSS scroll-driven). */
+@supports (animation-timeline: view()) {
+  .reveal-clip {
+    animation: clip-open linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+  .scale-in {
+    animation: scale-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes clip-open {
+  from {
+    clip-path: inset(10% 8% 10% 8% round 2rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1.5rem);
+  }
+}
+@keyframes scale-in {
+  from {
+    transform: scale(0.82);
+    opacity: 0.3;
+  }
+}
+
+/* Line glyphs draw themselves stroke by stroke as they scroll in. */
+@supports (animation-timeline: view()) {
+  .draw path {
+    stroke-dasharray: 1;
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+}
+/* The moving part draws in, then travels into place a little later. */
+@supports (animation-timeline: view()) {
+  .draw path.glyph-move {
+    animation-name: draw, glyph-move;
+    animation-timeline: view(), view();
+    animation-range: entry 10% cover 40%, entry 35% cover 60%;
+    animation-fill-mode: both, both;
+    animation-timing-function: linear, cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+}
+@keyframes glyph-move {
+  from {
+    transform: var(--from);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw path,
+  .reveal-word,
+  .reveal-clip,
+  .scale-in {
+    animation: none;
+  }
+}

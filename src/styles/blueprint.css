@@ -1,0 +1,40 @@
+/*
+ * Blueprint mode (after metic.'s X-ray). Toggled with `B` or the nav button;
+ * sets html[data-blueprint]. Every element marked data-bp="Name" gets a
+ * hairline outline and its component name, over a faint layout grid.
+ */
+html[data-blueprint] body {
+  background-image:
+    linear-gradient(to right, oklch(0.6 0.21 32 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.6 0.21 32 / 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html[data-blueprint] [data-bp] {
+  position: relative;
+  outline: 1px dashed oklch(0.6 0.21 32 / 0.85);
+  outline-offset: -1px;
+}
+
+html[data-blueprint] [data-bp]::after {
+  content: "<" attr(data-bp) " />";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  padding: 2px 6px;
+  font: 500 10px/1.4 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: oklch(0.6 0.21 32);
+  pointer-events: none;
+}
+
+html[data-blueprint] img,
+html[data-blueprint] video {
+  filter: grayscale(1) contrast(0.8) opacity(0.5);
+}
+
+html[data-blueprint] .ink {
+  background-color: oklch(0.2 0.03 260);
+}

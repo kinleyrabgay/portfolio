@@ -1,0 +1,60 @@
+/* Theme sweep, load-in and scroll-in motion, plus reduced-motion opt-outs. */
+/* Theme swap sweeps across the viewport instead of hard-cutting. */
+@supports (view-transition-name: root) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: 0.6s cubic-bezier(0.65, 0, 0.35, 1) theme-sweep;
+  }
+}
+
+@keyframes theme-sweep {
+  from {
+    clip-path: polygon(-40% -20%, -10% -20%, -55% 120%, -85% 120%);
+  }
+  to {
+    clip-path: polygon(-40% -20%, 150% -20%, 115% 120%, -85% 120%);
+  }
+}
+
+/* Hero name letters rise out of a mask once, on load. */
+.letter-in {
+  animation: letter-in 1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  animation-delay: calc(var(--i, 0) * 40ms + 150ms);
+}
+@keyframes letter-in {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* Marquee: content is rendered twice; the track slides by half its width. */
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+  animation-direction: var(--marquee-direction, normal);
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .letter-in {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  .rise,
+  .reveal {
+    animation: none;
+  }
+}

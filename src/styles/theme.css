@@ -1,0 +1,87 @@
+/* Tailwind theme: maps CSS variables to utilities and sets the type scale. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-dm-mono);
+  --font-serif: var(--font-instrument-serif);
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* portfolio-specific */
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-hairline: var(--hairline);
+
+  --color-hairline-strong: var(--hairline-strong);
+  --color-panel: var(--panel);
+  --color-band: var(--band);
+  --color-signal: var(--signal);
+
+  /*
+   * Type scale. Six semantic steps, each carrying its own line-height and
+   * tracking so a size can never be used at the wrong rhythm. Larger text
+   * gets tighter tracking; small text gets a little air.
+   */
+  --text-mega: clamp(3rem, 12.2vw, 10.75rem);
+  --text-mega--line-height: 0.82;
+  --text-mega--letter-spacing: -0.045em;
+
+  --text-hero: clamp(3.25rem, 10.5vw, 8.5rem);
+  --text-hero--line-height: 0.9;
+  --text-hero--letter-spacing: -0.06em;
+
+  --text-display: clamp(2.25rem, 5.2vw, 4rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.048em;
+
+  --text-display-sm: clamp(1.75rem, 3.2vw, 2.5rem);
+  --text-display-sm--line-height: 1.05;
+  --text-display-sm--letter-spacing: -0.04em;
+
+  --text-title: 1.625rem;
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.022em;
+
+  --text-heading: 1.0625rem;
+  --text-heading--line-height: 1.45;
+  --text-heading--letter-spacing: -0.013em;
+
+  --text-lead: 1.0625rem;
+  --text-lead--line-height: 1.75;
+  --text-lead--letter-spacing: -0.008em;
+
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.7;
+  --text-body--letter-spacing: -0.004em;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0;
+
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.1em;
+}
