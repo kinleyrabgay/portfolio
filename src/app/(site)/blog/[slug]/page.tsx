@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { PostBody } from "@/components/blog/post-body";
 import { PostHeader } from "@/components/blog/post-header";
 import { PostList } from "@/components/blog/post-list";
-import { PostMeta } from "@/components/blog/post-meta";
 import { Container } from "@/components/layout/container";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -49,33 +48,29 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       <JsonLd data={postJsonLd(post, settings)} />
 
       <article className="pt-32 pb-20 sm:pt-40">
-        <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Writing", href: "/blog" }, { label: post.title }]} />
+        <div className="mx-auto max-w-3xl">
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Writing", href: "/blog" }]} />
 
-        <div className="mt-12 grid gap-10 md:grid-cols-[9rem_minmax(0,1fr)]">
-          <PostMeta post={post} />
-
-          <div className="min-w-0">
-            <div className="rise" style={rise(80)}>
-              <PostHeader post={post} author={settings.name} avatarUrl={settings.avatarUrl} />
-            </div>
-
-            {post.coverUrl ? (
-              <div className="reveal-clip relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl border border-hairline bg-panel">
-                <Image
-                  src={post.coverUrl}
-                  alt={post.coverAlt ?? ""}
-                  fill
-                  priority
-                  sizes="(min-width: 1152px) 900px, 100vw"
-                  className="object-cover object-top"
-                />
-              </div>
-            ) : null}
-
-            <div className="mt-12 max-w-2xl">
-              <PostBody value={post.body} />
-            </div>
+          <div className="rise mt-12" style={rise(80)}>
+            <PostHeader post={post} author={settings.name} avatarUrl={settings.avatarUrl} />
           </div>
+        </div>
+
+        {post.coverUrl ? (
+          <div className="reveal-clip relative mx-auto mt-14 aspect-[16/9] max-w-5xl overflow-hidden rounded-3xl border border-hairline bg-panel">
+            <Image
+              src={post.coverUrl}
+              alt={post.coverAlt ?? ""}
+              fill
+              priority
+              sizes="(min-width: 1152px) 1024px, 100vw"
+              className="object-cover object-top"
+            />
+          </div>
+        ) : null}
+
+        <div className="mx-auto mt-14 max-w-3xl">
+          <PostBody value={post.body} />
         </div>
       </article>
 

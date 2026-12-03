@@ -1,9 +1,10 @@
 import { Period } from "@/components/ui/period";
 import type { Post } from "@/content/types";
+import { formatDate } from "@/lib/utils";
 
 /**
- * Article title block after Matter / Voicenotes: reading-size title, the
- * excerpt, then a quiet author line. Meta lives in the rail (PostMeta).
+ * Article header (after Notion, Hashnode and TIDAL): topic, a title sized
+ * for reading, the excerpt, then one byline row - author, date, minutes.
  */
 export function PostHeader({
   post,
@@ -14,15 +15,28 @@ export function PostHeader({
   author: string;
   avatarUrl: string | null;
 }) {
+  const minutes = post.readingMinutes ? Math.max(1, post.readingMinutes) : null;
+
   return (
-    <header className="max-w-3xl">
-      <h1 className="text-display font-semibold text-foreground text-balance">
+    <header>
+      {post.tags[0] ? (
+        <p className="font-mono text-label text-muted-foreground uppercase">{post.tags.join(" / ")}</p>
+      ) : null}
+      <h1 className="mt-5 text-[clamp(2rem,4.4vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-foreground text-balance">
         <Period>{keepHyphenated(post.title)}</Period>
       </h1>
-      <p className="mt-6 max-w-2xl text-lead text-muted-foreground text-pretty">{post.excerpt}</p>
-      <div className="mt-8 flex items-center gap-3 text-caption">
+      <p className="mt-6 text-lead text-muted-foreground text-pretty">{post.excerpt}</p>
+      <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-hairline pt-6 text-caption text-muted-foreground">
         <Avatar name={author} url={avatarUrl} />
         <span className="font-medium text-foreground">{author}</span>
+        <span aria-hidden>·</span>
+        <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+        {minutes ? (
+          <>
+            <span aria-hidden>·</span>
+            <span>{minutes} min read</span>
+          </>
+        ) : null}
       </div>
     </header>
   );
