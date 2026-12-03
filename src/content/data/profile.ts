@@ -9,6 +9,8 @@ export const site = {
   /** IANA zone for the live clock in the hero and footer. */
   timeZone: "Asia/Thimphu",
   email: "hello@kinleyrabgay.com",
+  /** Booking page for the contact button (Cal.com 30 min event). */
+  schedulingUrl: "https://cal.com/kinley-rabgay-rgrmo4/30min",
   resumeHref: "/resume.pdf",
   url: "https://kinleyrabgay.com",
   description:

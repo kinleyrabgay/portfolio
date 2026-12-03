@@ -50,7 +50,7 @@ export async function getSettings(): Promise<Settings> {
     heroStack: nonEmpty(data?.heroStack) ?? fallback.heroStack,
     availability: data?.availability || site.availability,
     email: data?.email || site.email,
-    schedulingUrl: data?.schedulingUrl || "",
+    schedulingUrl: data?.schedulingUrl || site.schedulingUrl,
     interests: nonEmpty(data?.interests) ?? fallback.interests,
     interestsBlurb: data?.interestsBlurb || fallback.interestsBlurb,
     interestPhotos: (data?.interestPhotos ?? []).filter((p) => p?.name && p?.imageUrl),

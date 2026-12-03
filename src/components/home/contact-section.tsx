@@ -1,5 +1,4 @@
 import { Container } from "@/components/layout/container";
-import { CopyEmail } from "@/components/copy-email";
 import { Magnetic } from "@/components/motion/magnetic";
 import { RevealWords } from "@/components/motion/reveal-words";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -8,7 +7,7 @@ import type { Settings } from "@/content/api";
 /** The closing peak (after Nike After Dark): ink, huge line, magnetic CTA. */
 export function ContactSection({ settings, index }: { settings: Settings; index?: string }) {
   const cta = settings.schedulingUrl
-    ? { href: settings.schedulingUrl, label: "Book a call", note: "20 minutes", external: true }
+    ? { href: settings.schedulingUrl, label: "Book a call", note: "30 minutes", external: true }
     : { href: `mailto:${settings.email}?subject=Project%20enquiry`, label: "Email me", note: "Reply within a day", external: false };
 
   return (
@@ -24,7 +23,12 @@ export function ContactSection({ settings, index }: { settings: Settings; index?
         <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div className="space-y-6">
             <p className="max-w-xl text-lead text-muted-foreground text-pretty">{settings.availability}</p>
-            <CopyEmail email={settings.email} />
+            <a
+              href={`mailto:${settings.email}`}
+              className="inline-block text-display-sm font-semibold text-foreground underline decoration-foreground/25 decoration-2 underline-offset-[10px] transition-colors hover:text-signal hover:decoration-signal"
+            >
+              {settings.email}
+            </a>
           </div>
           <Magnetic strength={0.4}>
             <a
