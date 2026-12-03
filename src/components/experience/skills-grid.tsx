@@ -1,3 +1,4 @@
+import { SubHeader } from "@/components/layout/sub-header";
 import { skills } from "@/content/data/skills";
 
 /** Relative luminance of a hex colour, 0 (black) to 1 (white). */
@@ -17,7 +18,7 @@ function luminance(hex: string) {
 export function SkillsGrid() {
   return (
     <div data-bp="SkillsGrid" className="lg:sticky lg:top-28 lg:self-start">
-      <p className="mb-5 font-mono text-label text-muted-foreground uppercase">Tools I work with</p>
+      <SubHeader label="Tools I work with" count={skills.length} />
       <ul className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-4">
         {skills.map(({ name, icon }) => {
           const dark = luminance(icon.hex) < 0.05;

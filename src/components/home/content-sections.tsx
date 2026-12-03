@@ -52,7 +52,7 @@ export function CredentialsSection({ index, credentials, education }: {
   education: Education[];
 }) {
   return (
-    <Section index={index} label="Credentials" title="Education & certifications">
+    <Section aligned index={index} label="Credentials" title="Education & certifications">
       <Credentials credentials={credentials} education={education} />
     </Section>
   );

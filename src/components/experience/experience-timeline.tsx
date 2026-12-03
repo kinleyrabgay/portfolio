@@ -1,3 +1,4 @@
+import { SubHeader } from "@/components/layout/sub-header";
 import type { Job } from "@/content/types";
 
 import { CompanyBlock } from "./company-block";
@@ -17,9 +18,7 @@ export function ExperienceTimeline({ jobs }: { jobs: Job[] }) {
     <div data-bp="ExperienceTimeline" className="grid gap-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
       <SkillsGrid />
       <div>
-        <p className="mb-5 font-mono text-label text-muted-foreground uppercase">
-          {totalYears(jobs)}+ years / {groups.length} companies / {jobs.length} roles
-        </p>
+        <SubHeader label={`${totalYears(jobs)}+ years / ${groups.length} companies / ${jobs.length} roles`} />
         <ol className="border-b border-hairline">
           {groups.map((group) => (
             <CompanyBlock key={group.company + group.range} group={group} />

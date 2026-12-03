@@ -33,9 +33,7 @@ export function AboutSection({
   ];
 
   return (
-    <Section id="about" index="01" label="About" title={about.statement} accent="build it">
-      <div className="grid gap-10 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10">
-        <span aria-hidden className="hidden md:block" />
+    <Section aligned id="about" index="01" label="About" title={about.statement} accent="build it">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div className="lg:order-2">
             <p className="reveal text-title font-medium text-foreground text-pretty">{lead}</p>
@@ -52,7 +50,6 @@ export function AboutSection({
             <ProfileCard settings={settings} now={current ? `${current.title}, ${current.company}` : settings.availability} />
           </div>
         </div>
-      </div>
     </Section>
   );
 }

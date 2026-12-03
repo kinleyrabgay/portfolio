@@ -1,3 +1,4 @@
+import { SubHeader } from "@/components/layout/sub-header";
 import type { Project } from "@/content/types";
 
 import { ProjectCard } from "./project-card";
@@ -30,7 +31,7 @@ export function WorkList({
 
       {rest.length > 0 ? (
         <section aria-label="More work">
-          <p className="mb-8 font-mono text-label text-muted-foreground uppercase">More work</p>
+          <SubHeader label="More work" count={rest.length} as="h2" className="mb-8" />
           <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2">
             {rest.map((project) => (
               <ProjectCard key={project.slug} project={project} />

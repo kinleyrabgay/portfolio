@@ -26,9 +26,7 @@ export function InterestsSection({
     photos.find((p) => p.name.trim().toLowerCase() === name.trim().toLowerCase())?.imageUrl;
 
   return (
-    <Section id="outside" index={index} label="Outside the editor" title="Off the clock" accent="the clock">
-      <div className="grid gap-10 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10">
-        <span aria-hidden className="hidden md:block" />
+    <Section aligned id="outside" index={index} label="Outside the editor" title="Off the clock" accent="the clock">
         <div className="space-y-12">
           <p className="max-w-3xl text-display-sm font-medium text-foreground text-pretty">{blurb}</p>
 
@@ -50,7 +48,6 @@ export function InterestsSection({
             ))}
           </div>
         </div>
-      </div>
     </Section>
   );
 }
