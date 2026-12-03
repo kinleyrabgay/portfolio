@@ -2,6 +2,8 @@ import "server-only";
 
 import nodemailer from "nodemailer";
 
+import { enquiryEmail } from "./email/enquiry-email";
+
 /**
  * SMTP transport from env. Works with any SMTP provider; for Gmail use
  * smtp.gmail.com:465 and an App Password (Google account > Security >
@@ -22,21 +24,19 @@ export function mailer() {
 
 export type Enquiry = { name: string; email: string; message: string };
 
-const escape = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-
 /** Sends one enquiry to CONTACT_TO; reply goes straight to the sender. */
-export async function sendEnquiry({ name, email, message }: Enquiry) {
+export async function sendEnquiry(enquiry: Enquiry) {
   const transport = mailer();
   if (!transport) throw new Error("SMTP is not configured");
 
-  const to = process.env.CONTACT_TO || process.env.SMTP_USER!;
+  const domain = process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? "kinleyrabgay.com";
+  const { subject, html, text } = enquiryEmail(enquiry, { name: "Kinley Rabgay", domain });
   await transport.sendMail({
-    from: `"Portfolio contact" <${process.env.SMTP_USER}>`,
-    to,
-    replyTo: `"${name.replace(/"/g, "")}" <${email}>`,
-    subject: `New enquiry from ${name}`,
-    text: `${message}\n\n- ${name} <${email}>`,
-    html: `<p>${escape(message).replace(/\n/g, "<br>")}</p><p>- ${escape(name)} &lt;${escape(email)}&gt;</p>`,
+    from: `"Kinley Rabgay - Portfolio" <${process.env.SMTP_USER}>`,
+    to: process.env.CONTACT_TO || process.env.SMTP_USER!,
+    replyTo: `"${enquiry.name.replace(/["\r\n]/g, "")}" <${enquiry.email}>`,
+    subject,
+    text,
+    html,
   });
 }
