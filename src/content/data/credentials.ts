@@ -1,28 +1,13 @@
 import type { Credential, Education } from "@/content/types";
 
-export const credentials: Credential[] = [
-  {
-    title: "Meta Front-End Developer",
-    issuer: "Coursera",
-    date: "2024",
-  },
-  {
-    title: "AWS Certified Cloud Practitioner",
-    issuer: "Amazon Web Services",
-    date: "2023",
-  },
-  {
-    title: "Google Analytics Certification",
-    issuer: "Google",
-    date: "2023",
-  },
-];
+/** Fallback when Sanity has none. Add real certificates in Sanity. */
+export const credentials: Credential[] = [];
 
 export const education: Education[] = [
   {
-    title: "Bachelor of Science in Computer Science",
-    institution: "University Name",
-    campus: "Thimphu, Bhutan",
-    dates: "2017 - 2021",
+    title: "Bachelor of Engineering in Information Technology",
+    institution: "College of Science and Technology",
+    campus: "Rinchending, Phuentsholing, Bhutan",
+    dates: "2019 - 2023",
   },
 ];
