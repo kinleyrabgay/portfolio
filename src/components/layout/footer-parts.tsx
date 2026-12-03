@@ -1,3 +1,4 @@
+import { BackToTop } from "./back-to-top";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
 export const footerLink =
@@ -20,16 +21,11 @@ export function FooterColumn({
 
 export function FooterBar({ name }: { name: string }) {
   return (
-    <div className="mt-16 flex items-center justify-between gap-6 border-t border-hairline py-5 font-mono text-label text-muted-foreground uppercase">
-      <p>
+    <div className="mt-16 flex items-center justify-between gap-6 border-t border-hairline py-4">
+      <p className="font-mono text-label text-muted-foreground uppercase">
         © {new Date().getFullYear()} {name}
       </p>
-      <a
-        href="#top"
-        className="group inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
-      >
-        Back to top
-      </a>
+      <BackToTop />
     </div>
   );
 }
