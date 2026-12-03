@@ -20,7 +20,7 @@ export default async function SitesPage() {
   return (
     <Container>
       <PageHeader
-        eyebrow={`${available} available`}
+        eyebrow={available > 0 ? `${available} available` : "Coming soon"}
         title={copy.pageSites.title}
         description={copy.pageSites.description?.replaceAll("{domain}", rootDomain)}
       />
