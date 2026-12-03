@@ -23,7 +23,7 @@ export const site = {
 } as const;
 
 export const socials: Social[] = [
-  { label: "GitHub", href: "https://github.com/", icon: "github" },
+  { label: "GitHub", href: "https://github.com/kinleyrabgay", icon: "github" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/kinley-rabgay-9352ab26b/", icon: "linkedin" },
   { label: "Email", href: `mailto:${site.email}`, icon: "mail" },
 ];
