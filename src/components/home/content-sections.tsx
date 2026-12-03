@@ -13,7 +13,7 @@ export function WorkSection({ index, projects }: { index: string; projects: Proj
     <Section id="work" index={index} label="Work" title="Selected work" accent="work"
       description="Products and systems I've designed, built and shipped - from schema to the pixels people touch."
       action={{ label: "All projects", href: "/projects" }}>
-      <WorkList projects={projects} />
+      <WorkList projects={projects} showcase={3} limit={4} />
     </Section>
   );
 }

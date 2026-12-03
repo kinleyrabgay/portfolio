@@ -1,17 +1,43 @@
 import type { Project } from "@/content/types";
 
+import { ProjectCard } from "./project-card";
 import { ProjectShowcase } from "./project-showcase";
 
-/** Every project as a full-width showcase, featured one first. */
-export function WorkList({ projects }: { projects: Project[] }) {
+/**
+ * The lead projects as full-width showcases, then the rest as a two-column
+ * grid so a long list stays scannable. `limit` caps the grid (home page).
+ */
+export function WorkList({
+  projects,
+  showcase = 4,
+  limit,
+}: {
+  projects: Project[];
+  showcase?: number;
+  limit?: number;
+}) {
   const ordered = [...projects].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
   if (ordered.length === 0) return null;
 
+  const lead = ordered.slice(0, showcase);
+  const rest = ordered.slice(showcase, limit === undefined ? undefined : showcase + limit);
+
   return (
     <div data-bp="WorkList" className="space-y-24 sm:space-y-32">
-      {ordered.map((project, i) => (
+      {lead.map((project, i) => (
         <ProjectShowcase key={project.slug} project={project} index={i} />
       ))}
+
+      {rest.length > 0 ? (
+        <section aria-label="More work">
+          <p className="mb-8 font-mono text-label text-muted-foreground uppercase">More work</p>
+          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2">
+            {rest.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

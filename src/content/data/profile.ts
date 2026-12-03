@@ -8,7 +8,7 @@ export const site = {
   location: "Thimphu, Bhutan",
   /** IANA zone for the live clock in the hero and footer. */
   timeZone: "Asia/Thimphu",
-  email: "rabgayofficial@gmail.com",
+  email: "hello@kinleyrabgay.com",
   resumeHref: "/resume.pdf",
   url: "https://kinleyrabgay.com",
   description:

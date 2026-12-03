@@ -15,20 +15,29 @@ import { MenuLinks } from "./menu-links";
 const noop = () => () => {};
 
 export function MenuOverlay({ email }: { email: string }) {
-  const [open, setOpen] = React.useState(false);
   const lenis = useLenis();
   const pathname = usePathname();
+  // Open "for" a page: navigating anywhere (links, Back) closes it by itself.
+  const [openOn, setOpenOn] = React.useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (next: boolean | ((v: boolean) => boolean)) =>
+    setOpenOn((typeof next === "function" ? next(open) : next) ? pathname : null);
   const mounted = React.useSyncExternalStore(noop, () => true, () => false);
 
   React.useEffect(() => {
     if (open) lenis?.stop();
     else lenis?.start();
     document.documentElement.style.overflow = open ? "hidden" : "";
+    // Never leave the page locked if the menu unmounts while open.
+    return () => {
+      lenis?.start();
+      document.documentElement.style.overflow = "";
+    };
   }, [open, lenis]);
 
   React.useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenOn(null);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);

@@ -22,7 +22,7 @@ export default async function ProjectsPage() {
       />
 
       <div className="pb-28">
-        <WorkList projects={projects} />
+        <WorkList projects={projects} showcase={1} />
       </div>
     </Container>
   );
