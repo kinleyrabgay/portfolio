@@ -1,5 +1,5 @@
 import { SubHeader } from "@/components/layout/sub-header";
-import { skills } from "@/content/data/skills";
+import type { Skill } from "@/content/data/skills";
 
 /** Relative luminance of a hex colour, 0 (black) to 1 (white). */
 function luminance(hex: string) {
@@ -15,10 +15,10 @@ function luminance(hex: string) {
  * grid stays quiet next to the timeline; the brand tint fills the tile on
  * hover. Near-black marks switch to the text colour in dark mode.
  */
-export function SkillsGrid() {
+export function SkillsGrid({ skills, label }: { skills: Skill[]; label: string }) {
   return (
     <div data-bp="SkillsGrid" className="lg:sticky lg:top-28 lg:self-start">
-      <SubHeader label="Tools I work with" count={skills.length} />
+      <SubHeader label={label} count={skills.length} />
       <ul className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-4">
         {skills.map(({ name, icon }) => {
           const dark = luminance(icon.hex) < 0.05;

@@ -1,6 +1,8 @@
 import { Section } from "@/components/layout/section";
 import { LocalTime } from "@/components/local-time";
 import { site } from "@/content/site";
+import type { Copy } from "@/content/types";
+import { heading } from "@/lib/heading";
 
 import { InterestTile } from "./interest-tile";
 
@@ -11,12 +13,14 @@ import { InterestTile } from "./interest-tile";
  */
 export function InterestsSection({
   index,
+  copy,
   blurb,
   interests,
   photos,
   location,
 }: {
   index: string;
+  copy: Copy;
   blurb: string;
   interests: string[];
   photos: { name: string; imageUrl: string }[];
@@ -26,7 +30,7 @@ export function InterestsSection({
     photos.find((p) => p.name.trim().toLowerCase() === name.trim().toLowerCase())?.imageUrl;
 
   return (
-    <Section aligned id="outside" index={index} label="Outside the editor" title="Off the clock" accent="the clock">
+    <Section aligned id="outside" index={index} {...heading(copy)}>
         <div className="space-y-12">
           <p className="max-w-3xl text-display-sm font-medium text-foreground text-pretty">{blurb}</p>
 

@@ -27,7 +27,7 @@ export function Hero({ settings, roles, items }: { settings: Settings; roles: st
         <ScrollDrift lift={70} fade={0.95} className="mt-12 max-w-3xl">
           <div className="rise" style={rise(700)}>
             <p className="text-display-sm font-medium text-foreground text-balance">
-              Designed and engineered by a <RoleCycler roles={roles} />
+              {settings.heroLead} <RoleCycler roles={roles} />
             </p>
             <p className="mt-6 max-w-xl text-lead text-muted-foreground text-pretty">{settings.intro}</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">

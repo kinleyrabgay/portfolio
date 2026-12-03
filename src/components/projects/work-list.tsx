@@ -12,8 +12,10 @@ export function WorkList({
   projects,
   showcase = 4,
   limit,
+  moreLabel = "More work",
 }: {
   projects: Project[];
+  moreLabel?: string;
   showcase?: number;
   limit?: number;
 }) {
@@ -31,7 +33,7 @@ export function WorkList({
 
       {rest.length > 0 ? (
         <section aria-label="More work">
-          <SubHeader label="More work" count={rest.length} as="h2" className="mb-8" />
+          <SubHeader label={moreLabel} count={rest.length} as="h2" className="mb-8" />
           <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2">
             {rest.map((project) => (
               <ProjectCard key={project.slug} project={project} />

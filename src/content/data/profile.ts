@@ -11,7 +11,8 @@ export const site = {
   email: "hello@kinleyrabgay.com",
   /** Booking page for the contact button (Cal.com 30 min event). */
   schedulingUrl: "https://cal.com/kinley-rabgay-rgrmo4/30min",
-  resumeHref: "/resume.pdf",
+  /** Fallback only; the real PDF is uploaded in Sanity Site Settings. */
+  resumeHref: "",
   url: "https://kinleyrabgay.com",
   description:
     "Kinley Rabgay - software developer, full-stack engineer and UI/UX designer. I design and build products end to end: interface, frontend, backend and infrastructure.",
@@ -23,7 +24,7 @@ export const site = {
 
 export const socials: Social[] = [
   { label: "GitHub", href: "https://github.com/", icon: "github" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/kinley-rabgay-9352ab26b/", icon: "linkedin" },
   { label: "Email", href: `mailto:${site.email}`, icon: "mail" },
 ];
 
@@ -39,6 +40,7 @@ export const interestsBlurb =
 /** About section: a one-line statement and the story beside the portrait. */
 export const about = {
   statement: "I design it, then I build it",
+  accent: "build it",
   story: [
     "Most products lose something between the design file and the codebase. A spacing rule gets rounded off, an edge case nobody drew ships broken, an API shape forces a compromise in the interface.",
     "I work on both sides of that line. I research and design the interface, build it in React and Next.js, and write the backend and database it runs on - so every decision stays connected from the first sketch to production.",
@@ -53,3 +55,13 @@ export const roles = [
   "product engineer",
 ];
 
+
+export const heroLead = "Designed and engineered by a";
+
+/** What every site for sale comes with. */
+export const shopIncluded = [
+  "Full source code, yours to keep",
+  "Deployed to your domain",
+  "CMS set up so you can edit content",
+  "30 days of fixes after launch",
+];

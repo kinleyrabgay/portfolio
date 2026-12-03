@@ -52,10 +52,10 @@ export async function SiteFooter() {
             </li>
           </FooterColumn>
 
-          <FooterColumn title="Résumé">
+          <FooterColumn title="Resume">
             <li>
-              <a href={settings.resumeUrl} className={footerLink}>
-                Download PDF
+              <a href="/resume" className={footerLink}>
+                View resume
               </a>
             </li>
             <li>

@@ -1,5 +1,6 @@
 import { defineType } from "sanity";
 
+import { aboutFields } from "./fields/settings-about";
 import { contactFields } from "./fields/settings-contact";
 import { heroFields } from "./fields/settings-hero";
 import { identityFields } from "./fields/settings-identity";
@@ -13,9 +14,10 @@ export const settings = defineType({
   groups: [
     { name: "identity", title: "Identity", default: true },
     { name: "hero", title: "Hero" },
+    { name: "about", title: "About" },
     { name: "contact", title: "Contact" },
     { name: "seo", title: "SEO" },
   ],
-  fields: [...identityFields, ...heroFields, ...contactFields, ...seoFields],
+  fields: [...identityFields, ...heroFields, ...aboutFields, ...contactFields, ...seoFields],
   preview: { select: { title: "name", subtitle: "role" } },
 });

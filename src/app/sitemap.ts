@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   const url = (path: string) => new URL(path, settings.siteUrl).toString();
 
-  const pages = ["/", "/projects", "/sites", "/experience", "/stack", "/blog"].map(
+  const pages = ["/", "/projects", "/sites", "/experience", "/stack", "/resume", "/blog"].map(
     (path) => ({
       url: url(path),
       changeFrequency: "monthly" as const,

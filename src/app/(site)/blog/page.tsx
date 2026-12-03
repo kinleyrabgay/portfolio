@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 
+import { pageMeta } from "@/lib/page-meta";
 import { Container } from "@/components/layout/container";
 import { PageHeader } from "@/components/layout/page-header";
 import { PostList } from "@/components/blog/post-list";
-import { getPosts } from "@/content/api";
+import { getPosts, getSections } from "@/content/api";
 
-export const metadata: Metadata = {
-  title: "Writing",
-  description:
-    "Notes on building for the web - performance, type-safe data layers and design systems.",
-  alternates: { canonical: "/blog" },
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageMeta("pageBlog", "/blog");
+}
 
 export default async function BlogPage() {
-  const posts = await getPosts();
+  const [posts, copy] = await Promise.all([getPosts(), getSections()]);
 
   return (
     <Container>
       <PageHeader
         eyebrow={`${posts.length} posts`}
-        title="Writing"
-        description="Notes on building for the web - performance, type-safe data layers, and the design systems that hold it together."
+        title={copy.pageBlog.title}
+        description={copy.pageBlog.description}
       />
 
       <div className="pb-28">

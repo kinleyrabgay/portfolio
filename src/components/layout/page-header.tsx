@@ -11,7 +11,7 @@ export function PageHeader({
   /** Short count or context shown under the description, e.g. "3 available". */
   eyebrow: string;
   title: string;
-  description: string;
+  description?: string;
 }) {
   return (
     <div className="pt-32 pb-16 sm:pt-40 sm:pb-20">
@@ -25,7 +25,7 @@ export function PageHeader({
           <Period>{title}</Period>
         </h1>
         <div className="space-y-3 lg:pb-3">
-          <p className="max-w-md text-body text-muted-foreground text-pretty">{description}</p>
+          {description ? <p className="max-w-md text-body text-muted-foreground text-pretty">{description}</p> : null}
           <p className="font-mono text-label text-foreground uppercase">{eyebrow}</p>
         </div>
       </div>

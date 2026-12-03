@@ -21,7 +21,7 @@ export const heroFields = [
   }),
   defineField({
     name: "resume",
-    title: "Résumé (PDF)",
+    title: "Resume (PDF)",
     type: "file",
     group: "hero",
     options: { accept: ".pdf" },

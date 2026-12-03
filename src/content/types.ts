@@ -6,6 +6,15 @@ export type Social = {
   icon: "github" | "linkedin" | "mail" | "x";
 };
 
+/** Editable heading copy for a section or page (Sanity "Section copy"). */
+export type Copy = {
+  label?: string;
+  title: string;
+  accent?: string;
+  description?: string;
+  actionLabel?: string;
+};
+
 export type StackGroup = {
   title: string;
   items: string[];

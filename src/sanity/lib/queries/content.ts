@@ -19,7 +19,14 @@ export const settingsQuery = defineQuery(`
     "avatarUrl": avatar.asset->url,
     "ogImageUrl": ogImage.asset->url,
     "resumeUrl": resume.asset->url,
-    socials[]{ label, href, icon }
+    socials[]{ label, href, icon },
+    aboutStatement,
+    aboutAccent,
+    aboutStory,
+    heroRoles,
+    heroLead,
+    shopIncluded,
+    proof[]{ value, plus, unit, note }
   }
 `);
 

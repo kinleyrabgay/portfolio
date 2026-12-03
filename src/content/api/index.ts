@@ -4,15 +4,13 @@
  */
 export { getSettings, type Settings } from "./settings";
 export {
-  getAbout,
   getCredentials,
-  getDisciplines,
   getEducation,
   getJobs,
-  getProfileExtras,
   getProject,
   getProjects,
   getStackGroups,
 } from "./collections";
 export { getPost, getPosts } from "./posts";
 export { getSite, getSites } from "./sites";
+export { getDisciplines, getSections, getSkills, type Sections } from "./editable";

@@ -47,8 +47,8 @@ export function ProfileCard({ settings, now }: { settings: Settings; now: string
         <ButtonLink href={`mailto:${settings.email}`} variant="secondary" size="md">
           Email me
         </ButtonLink>
-        <ButtonLink href={settings.resumeUrl} variant="secondary" size="md">
-          Résumé
+        <ButtonLink href="/resume" variant="secondary" size="md">
+          Resume
         </ButtonLink>
       </div>
     </aside>

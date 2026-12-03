@@ -27,10 +27,23 @@ export type Settings = {
   ogImageUrl: string | null;
   resumeUrl: string;
   socials: Social[];
+  about: { statement: string; accent: string; story: string[] };
+  roles: string[];
+  heroLead: string;
+  shopIncluded: string[];
+  /** Empty means: compute from jobs. */
+  proof: { value: number; plus?: boolean; unit: string; note: string }[];
 };
 
-type RawSettings = Partial<Omit<Settings, "socials">> & {
+type RawSettings = Partial<Omit<Settings, "socials" | "about" | "roles" | "proof" | "heroLead" | "shopIncluded">> & {
   socials?: Social[] | null;
+  aboutStatement?: string;
+  aboutAccent?: string;
+  aboutStory?: string[];
+  heroRoles?: string[];
+  heroLead?: string;
+  shopIncluded?: string[];
+  proof?: Settings["proof"];
 };
 
 /** Site Settings singleton, field by field over the placeholder profile. */
@@ -60,5 +73,14 @@ export async function getSettings(): Promise<Settings> {
     ogImageUrl: data?.ogImageUrl ?? null,
     resumeUrl: data?.resumeUrl || site.resumeHref,
     socials: nonEmpty(data?.socials) ?? fallback.socials,
+    about: {
+      statement: data?.aboutStatement || fallback.about.statement,
+      accent: data?.aboutAccent || fallback.about.accent,
+      story: nonEmpty(data?.aboutStory) ?? fallback.about.story,
+    },
+    roles: nonEmpty(data?.heroRoles) ?? fallback.roles,
+    heroLead: data?.heroLead || fallback.heroLead,
+    shopIncluded: nonEmpty(data?.shopIncluded) ?? fallback.shopIncluded,
+    proof: nonEmpty(data?.proof) ?? [],
   };
 }

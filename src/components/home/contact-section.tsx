@@ -3,9 +3,10 @@ import { Magnetic } from "@/components/motion/magnetic";
 import { RevealWords } from "@/components/motion/reveal-words";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import type { Settings } from "@/content/api";
+import type { Copy } from "@/content/types";
 
 /** The closing peak (after Nike After Dark): ink, huge line, magnetic CTA. */
-export function ContactSection({ settings, index }: { settings: Settings; index?: string }) {
+export function ContactSection({ settings, copy, index }: { settings: Settings; copy: Copy; index?: string }) {
   const cta = settings.schedulingUrl
     ? { href: settings.schedulingUrl, label: "Book a call", note: "30 minutes", external: true }
     : { href: `mailto:${settings.email}?subject=Project%20enquiry`, label: "Email me", note: "Reply within a day", external: false };
@@ -13,10 +14,10 @@ export function ContactSection({ settings, index }: { settings: Settings; index?
   return (
     <section id="contact" data-bp="Contact" className="ink scroll-mt-0 overflow-hidden bg-[radial-gradient(90%_60%_at_50%_120%,var(--phase-glow),transparent_70%)] py-24 sm:py-32">
       <Container>
-        <Eyebrow index={index}>Contact</Eyebrow>
+        <Eyebrow index={index}>{copy.label ?? "Contact"}</Eyebrow>
 
         <h2 className="scale-in text-mega mt-14 origin-bottom-left font-semibold text-foreground">
-          <RevealWords text="Let's talk" />
+          <RevealWords text={copy.title} />
           <span className="text-signal">.</span>
         </h2>
 

@@ -53,7 +53,7 @@ export default async function SitePage({ params }: PageProps<"/sites/[slug]">) {
         <BrowserFrame site={site} />
       </div>
 
-      <SiteFeatures features={site.features} />
+      <SiteFeatures features={site.features} included={settings.shopIncluded} />
     </Container>
   );
 }

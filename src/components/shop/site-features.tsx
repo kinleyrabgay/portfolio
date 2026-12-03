@@ -2,15 +2,9 @@ import { Check } from "lucide-react";
 
 import { Eyebrow } from "@/components/ui/eyebrow";
 
-const included = [
-  "Full source code, yours to keep",
-  "Deployed to your domain",
-  "CMS set up so you can edit content",
-  "30 days of fixes after launch",
-];
 
 /** What the site does, and what comes with buying it. */
-export function SiteFeatures({ features }: { features: string[] }) {
+export function SiteFeatures({ features, included }: { features: string[]; included: string[] }) {
   return (
     <div data-bp="SiteFeatures" className="mt-20 grid gap-12 border-t border-hairline pt-10 md:grid-cols-2">
       <FeatureList title="Features" items={features} />
